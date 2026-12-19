@@ -1,0 +1,14 @@
+
+{
+  "name": "website-security-scanner",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -k -n BACKEND,FRONTEND -c blue,green \"backend\\venv\\Scripts\\python.exe -m uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000\" \"npm --prefix frontend run dev -- --host 127.0.0.1\"",
+    "build": "npm --prefix frontend run build",
+    "install:frontend": "npm --prefix frontend install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.6"
+  }
+}
